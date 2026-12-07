@@ -36,7 +36,7 @@ I build the control layer for autonomous AI systems: how work is decomposed, rou
 
 - **Building** [OMK](https://github.com/dmae97/omk), an open-source TypeScript coding agent with model switching and test-backed goals.
 - **Researching** [AdaptOrch](https://arxiv.org/abs/2602.16873), task-adaptive orchestration across parallel, sequential, hierarchical, and hybrid topologies.
-- **Shipping** [AdaptOrch](https://adaptorch.com), evidence receipts for AI-written code.
+- **Shipping** [AdaptOrch](https://adaptorch.com), verifiable execution receipts for AI-written code — Free (`$0`, 30 Zero-Source local receipts/mo, no card) and Plus/Pro/Team (`$19`/`$39`/`$79` with a 14-day free trial).
 - **Interests** model routing, adaptive synthesis, verification-guided inference, and agent evaluation.
 
 ## Stack
@@ -100,6 +100,13 @@ omk
 ```
 
 Requires Node.js 22.19 or newer. The first run opens `/login` for a subscription, API key, or local model.
+
+**Try AdaptOrch** (Claude Code, Cursor, Codex & GitHub Actions)
+
+- Start Free (30 Zero-Source local receipts/mo, no card): [adaptorch.com/app/signup](https://adaptorch.com/app/signup) · [14-day free trial plans](https://adaptorch.com/app/pricing)
+- Tool comparisons: [AI PR review tools](https://adaptorch.com/compare/ai-pr-review-tools/) · [AdaptOrch vs Claude Code Review](https://adaptorch.com/compare/adaptorch-vs-claude-code-review/) · [vs CodeRabbit](https://adaptorch.com/compare/adaptorch-vs-coderabbit/) · [vs Copilot](https://adaptorch.com/compare/adaptorch-vs-copilot-code-review/)
+- Companion repos: [Adaptorch-MCP](https://github.com/dmae97/Adaptorch-MCP) · [adaptorch-action](https://github.com/dmae97/adaptorch-action) · [adaptorch-claude-plugin](https://github.com/dmae97/adaptorch-claude-plugin)
+- Agent-ready Markdown: `Accept: text/markdown` on `adaptorch.com` · [llms.txt](https://adaptorch.com/llms.txt) · [ai-catalog.json](https://adaptorch.com/.well-known/ai-catalog.json)
 
 <details>
 <summary><strong>More systems</strong></summary>
