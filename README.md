@@ -104,6 +104,7 @@ Requires Node.js 22.19 or newer. The first run opens `/login` for a subscription
 **Try AdaptOrch** (Claude Code, Cursor, Codex & GitHub Actions)
 
 - Start Free (30 Zero-Source local receipts/mo, no card): [adaptorch.com/app/signup](https://adaptorch.com/app/signup) · [14-day free trial plans](https://adaptorch.com/app/pricing)
+- Integration & verification guides: [Claude Code](https://adaptorch.com/integrations/claude-code/) · [Cursor](https://adaptorch.com/integrations/cursor/) · [Codex](https://adaptorch.com/integrations/codex/) · [Verify AI Code](https://adaptorch.com/verify-ai-generated-code/) · [Agent Run Record](https://adaptorch.com/agent-run-record/) · [Demo](https://adaptorch.com/demo/)
 - Tool comparisons: [AI PR review tools](https://adaptorch.com/compare/ai-pr-review-tools/) · [AdaptOrch vs Claude Code Review](https://adaptorch.com/compare/adaptorch-vs-claude-code-review/) · [vs CodeRabbit](https://adaptorch.com/compare/adaptorch-vs-coderabbit/) · [vs Copilot](https://adaptorch.com/compare/adaptorch-vs-copilot-code-review/)
 - Companion repos: [Adaptorch-MCP](https://github.com/dmae97/Adaptorch-MCP) · [adaptorch-action](https://github.com/dmae97/adaptorch-action) · [adaptorch-claude-plugin](https://github.com/dmae97/adaptorch-claude-plugin)
 - Agent-ready Markdown: `Accept: text/markdown` on `adaptorch.com` · [llms.txt](https://adaptorch.com/llms.txt) · [ai-catalog.json](https://adaptorch.com/.well-known/ai-catalog.json)
@@ -127,7 +128,7 @@ Requires Node.js 22.19 or newer. The first run opens `/login` for a subscription
 
 | Work | Venue | Links |
 | --- | --- | --- |
-| **AdaptOrch: Task-Adaptive Multi-Agent Orchestration in the Era of LLM Performance Convergence** | arXiv preprint, 2026 | [arXiv](https://arxiv.org/abs/2602.16873) / [DOI](https://doi.org/10.48550/arXiv.2602.16873) |
+| **AdaptOrch: Task-Adaptive Multi-Agent Orchestration in the Era of LLM Performance Convergence** | arXiv preprint, 2026 | [arXiv](https://arxiv.org/abs/2602.16873) / [DOI](https://doi.org/10.48550/arXiv.2602.16873) / [Project](https://adaptorch.com/research/) |
 | **Cognitive State Engineering: A Neuro Computational Control Framework for Language Model Reasoning** | TechRxiv, 2025 | [DOI](https://doi.org/10.36227/techrxiv.175393512.21951930/v1) |
 | **CoCo (Cognitive-Continuum) Theory: An Integrated Framework for the Physical Persistence of Emotional Memory from a Thermodynamic Information Theoretic Perspective** | Zenodo, 2025 | [DOI](https://doi.org/10.5281/zenodo.15789884) |
 | **Shifting from Anthropocenrism to AI-Centric Philosophy Deconstructing Nihilism** | Preprint, 2025 | [ORCID](https://orcid.org/0009-0006-2879-9514) |
