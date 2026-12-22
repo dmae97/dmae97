@@ -36,7 +36,7 @@ I build the control layer for autonomous AI systems: how work is decomposed, rou
 
 - **Building** [OMK](https://github.com/dmae97/omk), an open-source TypeScript coding agent with model switching and test-backed goals.
 - **Researching** [AdaptOrch](https://arxiv.org/abs/2602.16873), task-adaptive orchestration across parallel, sequential, hierarchical, and hybrid topologies.
-- **Shipping** [AdaptOrch](https://adaptorch.com): a [GitHub Action](https://github.com/dmae97/adaptorch-action) that flags risky pull request diffs, five [Agent Skills](https://github.com/dmae97/adaptorch-skills) that ask your agent which tests ran, and a hosted [MCP service](https://github.com/dmae97/Adaptorch-MCP) that runs multi-step tasks and keeps a record of each run.
+- **Shipping** [AdaptOrch](https://adaptorch.com): a [GitHub Action](https://github.com/dmae97/adaptorch-action) that flags risky pull request diffs, five [Agent Skills](https://github.com/dmae97/adaptorch-skills), one of which asks your agent which tests ran, and a hosted [MCP service](https://github.com/dmae97/Adaptorch-MCP) that runs multi-step tasks and keeps a record of each run.
 - **Interests** model routing, adaptive synthesis, verification-guided inference, and agent evaluation.
 
 ## Stack
