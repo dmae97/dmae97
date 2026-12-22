@@ -36,7 +36,7 @@ I build the control layer for autonomous AI systems: how work is decomposed, rou
 
 - **Building** [OMK](https://github.com/dmae97/omk), an open-source TypeScript coding agent with model switching and test-backed goals.
 - **Researching** [AdaptOrch](https://arxiv.org/abs/2602.16873), task-adaptive orchestration across parallel, sequential, hierarchical, and hybrid topologies.
-- **Shipping** [AdaptOrch](https://adaptorch.com), tools that show what actually ran before you accept AI-written code: a [GitHub Action](https://github.com/dmae97/adaptorch-action), five [Agent Skills](https://github.com/dmae97/adaptorch-skills) and a hosted [MCP service](https://github.com/dmae97/Adaptorch-MCP).
+- **Shipping** [AdaptOrch](https://adaptorch.com): a [GitHub Action](https://github.com/dmae97/adaptorch-action) that flags risky pull request diffs, five [Agent Skills](https://github.com/dmae97/adaptorch-skills) that ask your agent which tests ran, and a hosted [MCP service](https://github.com/dmae97/Adaptorch-MCP) that runs multi-step tasks and keeps a record of each run.
 - **Interests** model routing, adaptive synthesis, verification-guided inference, and agent evaluation.
 
 ## Stack
@@ -101,7 +101,7 @@ omk
 
 Requires Node.js 22.19 or newer. The first run opens `/login` for a subscription, API key, or local model.
 
-**Try AdaptOrch** (Claude Code, Cursor, Codex and GitHub Actions)
+**Try AdaptOrch** (Claude Code, Codex, Grok Build and GitHub Actions)
 
 Your agent says the tests passed. Find out which ones ran. This skill needs no account:
 
@@ -109,9 +109,9 @@ Your agent says the tests passed. Find out which ones ran. This skill needs no a
 npx skills add dmae97/adaptorch-skills --skill adaptorch-verify
 ```
 
-- Every pull request: [AdaptOrch PR Guard](https://github.com/dmae97/adaptorch-action) warns when source changes without tests or when test files shrink. It runs on your runner without an API key.
-- Hosted multi-step runs: [AdaptOrch MCP](https://github.com/dmae97/Adaptorch-MCP) and the [Claude Code plugin](https://github.com/dmae97/adaptorch-claude-plugin). The Free plan covers 30 hosted runs a month and needs no credit card. [Current plans](https://adaptorch.com/pricing.txt)
-- Integration & verification guides: [Claude Code](https://adaptorch.com/integrations/claude-code/) · [Cursor](https://adaptorch.com/integrations/cursor/) · [Codex](https://adaptorch.com/integrations/codex/) · [Verify AI Code](https://adaptorch.com/verify-ai-generated-code/) · [Agent Run Record](https://adaptorch.com/agent-run-record/) · [Demo](https://adaptorch.com/demo/)
+- Every pull request: [AdaptOrch PR Guard](https://github.com/dmae97/adaptorch-action) warns when source changes without tests, or when test files shrink next to added or edited source lines. It runs on your runner without an API key.
+- Hosted multi-step runs: [AdaptOrch MCP](https://github.com/dmae97/Adaptorch-MCP), with plugins for Claude Code, Kimi Code and Grok Build. The Free plan covers 30 hosted runs a month and needs no credit card. [Current plans](https://adaptorch.com/pricing.txt)
+- Integration & verification guides: [Claude Code](https://adaptorch.com/integrations/claude-code/) · [Grok Build (formerly Cursor)](https://adaptorch.com/integrations/cursor/) · [Codex](https://adaptorch.com/integrations/codex/) · [Verify AI Code](https://adaptorch.com/verify-ai-generated-code/) · [Agent Run Record](https://adaptorch.com/agent-run-record/) · [Demo](https://adaptorch.com/demo/)
 - Tool comparisons: [AI PR review tools](https://adaptorch.com/compare/ai-pr-review-tools/) · [AdaptOrch vs Claude Code Review](https://adaptorch.com/compare/adaptorch-vs-claude-code-review/) · [vs CodeRabbit](https://adaptorch.com/compare/adaptorch-vs-coderabbit/) · [vs Copilot](https://adaptorch.com/compare/adaptorch-vs-copilot-code-review/)
 - Agent-ready Markdown: `Accept: text/markdown` on `adaptorch.com` · [llms.txt](https://adaptorch.com/llms.txt) · [ai-catalog.json](https://adaptorch.com/.well-known/ai-catalog.json)
 
