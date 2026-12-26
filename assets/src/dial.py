@@ -1,6 +1,9 @@
-"""Render the profile dial. Static image, transparent background.
+"""Render the profile dial on a transparent background.
 
-blender -b --factory-startup -P assets/src/dial.py -- <light|dark> <out.png> [samples]
+blender -b --factory-startup -P assets/src/dial.py -- <light|dark> <out> [samples] [frames]
+
+With one frame, <out> is a PNG path. With more, it is a directory that receives
+a seamless loop: one full turn of the dial, with tokens crossing the graph.
 """
 import math
 import sys
@@ -10,6 +13,7 @@ from mathutils import Vector
 
 theme, out, *rest = sys.argv[sys.argv.index("--") + 1 :]
 samples = int(rest[0]) if rest else 256
+frames = int(rest[1]) if len(rest) > 1 else 1
 dark = theme == "dark"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -110,6 +114,12 @@ cylinder(0.50, 0.12, (0, 0, 0.47), PLATE, bevel=0.03)
 sphere(0.36, (0, 0, 0.72), STEEL)
 rod((0, 0, 0.72), nodes[0], 0.045, RED)
 
+# Everything built so far turns with the dial; the floor, lights and camera do not.
+root = bpy.data.objects.new("root", None)
+for obj in list(scene.collection.all_objects):
+    obj.parent = root
+scene.collection.objects.link(root)
+
 # Shadow catcher.
 bpy.ops.mesh.primitive_plane_add(size=60)
 bpy.context.object.is_shadow_catcher = True
@@ -157,9 +167,34 @@ try:
 except (KeyError, TypeError):
     pass  # CPU render gives the same image, slower.
 scene.render.film_transparent = True
-scene.render.resolution_x = scene.render.resolution_y = 1100
+scene.render.resolution_x = scene.render.resolution_y = 1100 if frames == 1 else 650
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "Standard"
-scene.render.filepath = out
-bpy.ops.render.render(write_still=True)
+scene.render.use_persistent_data = True
+
+if frames == 1:
+    scene.render.filepath = out
+    bpy.ops.render.render(write_still=True)
+    sys.exit()
+
+PATHS = [(0, 1, 2, 3), (0, 5, 4, 3), (0, 1, 4, 3)]
+tokens = [sphere(0.085, nodes[0], RED) for _ in PATHS]
+for token in tokens:
+    token.parent = root
+
+
+def along(path, t):
+    """Point at t in [0, 1] on the polyline through the path's nodes."""
+    leg = min(int(t * (len(path) - 1)), len(path) - 2)
+    a, b = Vector(nodes[path[leg]]), Vector(nodes[path[leg + 1]])
+    return a.lerp(b, t * (len(path) - 1) - leg)
+
+
+for frame in range(frames):
+    phase = frame / frames
+    root.rotation_euler.z = math.tau * phase
+    for i, (token, path) in enumerate(zip(tokens, PATHS)):
+        token.location = along(path, (phase * 3 + i / len(PATHS)) % 1)
+    scene.render.filepath = f"{out}/{frame:03d}.png"
+    bpy.ops.render.render(write_still=True)
