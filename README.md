@@ -36,7 +36,7 @@ I build the control layer for autonomous AI systems: how work is decomposed, rou
 
 - **Building** [OMK](https://github.com/dmae97/omk), an open-source TypeScript coding agent with model switching and test-backed goals.
 - **Researching** [AdaptOrch](https://arxiv.org/abs/2602.16873), task-adaptive orchestration across parallel, sequential, hierarchical, and hybrid topologies.
-- **Shipping** [AdaptOrch](https://adaptorch.com), verifiable execution receipts for AI-written code — Free (`$0`, 30 Zero-Source local receipts/mo, no card) and Plus/Pro/Team (`$19`/`$39`/`$79` with a 14-day free trial).
+- **Shipping** [AdaptOrch](https://adaptorch.com): an open-source [test gate](https://github.com/dmae97/adaptorch-skills/blob/main/docs/test-gate.md) that shows whether a change hid, skipped or rewrote a test, a [GitHub Action](https://github.com/dmae97/adaptorch-action) that flags risky pull request diffs, and a hosted [MCP service](https://github.com/dmae97/Adaptorch-MCP) that runs multi-step tasks and keeps a record of each run.
 - **Interests** model routing, adaptive synthesis, verification-guided inference, and agent evaluation.
 
 ## Stack
@@ -101,12 +101,19 @@ omk
 
 Requires Node.js 22.19 or newer. The first run opens `/login` for a subscription, API key, or local model.
 
-**Try AdaptOrch** (Claude Code, Cursor, Codex & GitHub Actions)
+**Try AdaptOrch**
 
-- Start Free (30 Zero-Source local receipts/mo, no card): [adaptorch.com/app/signup](https://adaptorch.com/app/signup) · [14-day free trial plans](https://adaptorch.com/app/pricing)
-- Integration & verification guides: [Claude Code](https://adaptorch.com/integrations/claude-code/) · [Cursor](https://adaptorch.com/integrations/cursor/) · [Codex](https://adaptorch.com/integrations/codex/) · [Verify AI Code](https://adaptorch.com/verify-ai-generated-code/) · [Agent Run Record](https://adaptorch.com/agent-run-record/) · [Demo](https://adaptorch.com/demo/)
+Your agent says the tests passed. Did it fix the code, or the tests? This demo needs Git, Python 3.10+ and [uv](https://docs.astral.sh/uv/), and no account:
+
+```bash
+uvx --from git+https://github.com/dmae97/adaptorch-skills adaptorch-gate --demo
+```
+
+- In Claude Code, Codex, Grok Build and other agents: `npx skills add dmae97/adaptorch-skills --skill adaptorch-verify` installs the gate as an Agent Skill.
+- On pull requests: [AdaptOrch PR Guard](https://github.com/dmae97/adaptorch-action) warns when source changes without tests, or when test files shrink next to added or edited source lines. It runs on your runner without an API key. From v1.3.0 it can run the gate too.
+- Hosted multi-step runs: [AdaptOrch MCP](https://github.com/dmae97/Adaptorch-MCP), with plugins for Claude Code, Kimi Code and Grok Build. The Free plan covers 30 hosted runs a month and needs no credit card. [Current plans](https://adaptorch.com/pricing.txt)
+- Integration & verification guides: [Claude Code](https://adaptorch.com/integrations/claude-code/) · [Grok Build (formerly Cursor)](https://adaptorch.com/integrations/cursor/) · [Codex](https://adaptorch.com/integrations/codex/) · [Verify AI Code](https://adaptorch.com/verify-ai-generated-code/) · [Agent Run Record](https://adaptorch.com/agent-run-record/) · [Demo](https://adaptorch.com/demo/)
 - Tool comparisons: [AI PR review tools](https://adaptorch.com/compare/ai-pr-review-tools/) · [AdaptOrch vs Claude Code Review](https://adaptorch.com/compare/adaptorch-vs-claude-code-review/) · [vs CodeRabbit](https://adaptorch.com/compare/adaptorch-vs-coderabbit/) · [vs Copilot](https://adaptorch.com/compare/adaptorch-vs-copilot-code-review/)
-- Companion repos: [Adaptorch-MCP](https://github.com/dmae97/Adaptorch-MCP) · [adaptorch-action](https://github.com/dmae97/adaptorch-action) · [adaptorch-claude-plugin](https://github.com/dmae97/adaptorch-claude-plugin)
 - Agent-ready Markdown: `Accept: text/markdown` on `adaptorch.com` · [llms.txt](https://adaptorch.com/llms.txt) · [ai-catalog.json](https://adaptorch.com/.well-known/ai-catalog.json)
 
 <details>
