@@ -169,10 +169,14 @@ fn skyline(t: &Theme, weeks: &[Vec<Day>], total: u64) -> String {
 
 /// The same skyline as a binary STL, which GitHub opens in its 3D viewer.
 fn skyline_stl(weeks: &[Vec<Day>]) -> Vec<u8> {
-    // Corner i of a box has x, y, z from bits 0, 1, 2. Faces wind outwards.
+    // Corner i of a box has x, y, z from bits 0, 1, 2. Faces wind outwards, in
+    // pairs per side: -z, +z, -y, +y, -x, +x.
     const FACES: [[usize; 3]; 12] = [
         [0, 2, 3], [0, 3, 1], [4, 5, 7], [4, 7, 6], [0, 1, 5], [0, 5, 4],
         [2, 6, 7], [2, 7, 3], [0, 4, 6], [0, 6, 2], [1, 3, 7], [1, 7, 5],
+    ];
+    const NORMALS: [[f32; 3]; 6] = [
+        [0.0, 0.0, -1.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [1.0, 0.0, 0.0],
     ];
     let max = weeks.iter().flatten().map(|d| d.count).max().unwrap_or(0).max(1);
     let base = [-1.0, -1.0, -1.0, weeks.len() as f32 + 0.85, 7.85, 0.0];
@@ -188,8 +192,11 @@ fn skyline_stl(weeks: &[Vec<Day>]) -> Vec<u8> {
     let mut out = vec![0u8; 80];
     out.extend(((boxes.len() * FACES.len()) as u32).to_le_bytes());
     for b in boxes {
-        for face in FACES {
-            out.extend([0u8; 12]); // Zero normal: viewers derive it from the winding.
+        for (i, face) in FACES.into_iter().enumerate() {
+            // GitHub's viewer lights the model from these; zeros render black.
+            for n in NORMALS[i / 2] {
+                out.extend(n.to_le_bytes());
+            }
             for corner in face {
                 for axis in 0..3 {
                     out.extend(b[axis + 3 * (corner >> axis & 1)].to_le_bytes());
@@ -392,6 +399,13 @@ mod tests {
         let stl = skyline_stl(&[vec![day]]);
         assert_eq!(stl.len(), 84 + 2 * 12 * 50);
         let f = |at: usize| f32::from_le_bytes(stl[at..at + 4].try_into().unwrap());
+        for i in 0..24 {
+            let v: Vec<f32> = (0..12).map(|k| f(84 + i * 50 + k * 4)).collect();
+            let (a, b) = ([v[6] - v[3], v[7] - v[4], v[8] - v[5]], [v[9] - v[3], v[10] - v[4], v[11] - v[5]]);
+            let cross = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+            let area = cross.iter().map(|c| c * c).sum::<f32>().sqrt();
+            assert!((0..3).all(|k| (cross[k] / area - v[k]).abs() < 1e-5), "normal of face {i}");
+        }
         // The signed volume equals the sum of both boxes only if every face winds outwards.
         let volume: f32 = (0..24)
             .map(|i| {

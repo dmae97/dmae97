@@ -82,7 +82,11 @@ def number(c):
 
 print("solid dial")
 for triangle in triangles:
-    print("facet normal 0 0 0\nouter loop")
+    # GitHub's viewer lights the model from these normals; zeros render black.
+    a, b, c = triangle
+    normal = unit(cross(add(b, scale(a, -1)), add(c, scale(a, -1))))
+    print("facet normal", *(number(n) for n in normal))
+    print("outer loop")
     for vertex in triangle:
         print("vertex", *(number(c) for c in vertex))
     print("endloop\nendfacet")
