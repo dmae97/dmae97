@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 220" width="490" height="220" role="img" aria-label="omk-crawling">
+<style>.m{font:500 13px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;fill:#a49b88}.r{fill:#e2574c}.i{fill:#f3ecdd}.s{font-family:Newsreader,'Iowan Old Style',Georgia,'Times New Roman',serif;fill:#f3ecdd;letter-spacing:-.02em}.d{font:16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#a49b88}@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}</style>
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1f1f1d"/></pattern></defs>
+<rect width="490" height="220" fill="#161615"/><rect width="490" height="220" fill="url(#g)"/>
+<text class="m i" x="32" y="40">PYTHON</text><text class="m r" x="458" y="40" text-anchor="end">PUSHED 2026-12-26</text><path d="M32 56H458" stroke="#57524a"/>
+<text class="s" x="32" y="104" font-size="36">omk-crawling</text><text class="d" x="32" y="136">One router over four crawling backends,</text><text class="d" x="32" y="158">escalating until the page is readable.</text><text class="m i" x="32" y="196">13 STARS</text><text class="m" x="150" y="196">0 FORKS</text><text class="m r" x="458" y="196" text-anchor="end">OPEN →</text></svg>
